@@ -6,6 +6,10 @@
     "@semantic-release/changelog": "latest",
     "@semantic-release/git": "latest",
     "@google/semantic-release-replace-plugin": "latest",
-    "@semantic-release/exec": "latest"
+    "@semantic-release/exec": "latest",
+    "@semantic-release/npm": "file:tools/no-npm-publish"
+  },
+  "overrides": {
+    "@semantic-release/npm": "$@semantic-release/npm"
   }
 }
