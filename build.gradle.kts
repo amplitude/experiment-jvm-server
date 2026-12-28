@@ -81,7 +81,20 @@ mavenPublishing {
             url.set("https://github.com/amplitude/experiment-jvm-server")
         }
     }
+}
 
-    publishToMavenCentral()
-    signAllPublications()
+if (findProperty("release.signing.enabled") == "false") {
+    publishing.repositories.maven {
+        name = "SdkPublisher"
+        url = uri(layout.buildDirectory.dir("sdk-publisher"))
+    }
+    // Ordinary SDK CI runs the live flag mutation test with MANAGEMENT_API_KEY.
+    tasks.test {
+        filter.excludeTestsMatching("com.amplitude.experiment.StreamTest")
+    }
+} else {
+    mavenPublishing {
+        publishToMavenCentral()
+        signAllPublications()
+    }
 }
